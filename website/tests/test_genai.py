@@ -333,6 +333,13 @@ def test_health_reports_api_key_count(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(app_mod.app.state, "models", None, raising=False)
     monkeypatch.setattr(app_mod.app.state, "model_error", None, raising=False)
     monkeypatch.setenv("GEMINI_API_KEY", "k1, k2\nk3 , ")
+    monkeypatch.delenv("GENAI_API_KEY", raising=False)
+    monkeypatch.delenv("GEMINI_BACKUP_API_KEY", raising=False)
     data = app_mod.health()
     assert data["api_key_found"] is True
     assert data["api_keys_found"] == 3
+
+    monkeypatch.setenv("GENAI_API_KEY", "k4")
+    monkeypatch.setenv("GEMINI_BACKUP_API_KEY", "k2, k5")
+    data_combined = app_mod.health()
+    assert data_combined["api_keys_found"] == 5

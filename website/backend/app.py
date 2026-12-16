@@ -40,12 +40,11 @@ _GENAI_CACHE: dict[tuple[Any, ...], dict[str, Any]] = {}
 
 
 def _get_api_keys() -> list[str]:
-    for var in ("GEMINI_API_KEY", "GENAI_API_KEY"):
-        val = os.getenv(var, "").strip()
-        keys = parse_api_keys(val)
-        if keys:
-            return keys
-    return []
+    raw_values = [
+        os.getenv(var, "")
+        for var in ("GEMINI_API_KEY", "GENAI_API_KEY", "GEMINI_BACKUP_API_KEY")
+    ]
+    return parse_api_keys(raw_values)
 
 
 def _get_api_key() -> str | None:
