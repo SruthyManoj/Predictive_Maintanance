@@ -627,5 +627,5 @@ def generate_explanation(
         readings,
         prediction,
         case_name,
-        problem=f"Gemini explanation ",
+        problem=f"Gemini explanation failed after retry ({last_error}); using template fallback.",
     )
