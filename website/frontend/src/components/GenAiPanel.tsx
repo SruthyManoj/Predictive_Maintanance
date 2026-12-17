@@ -83,15 +83,11 @@ export function GenAiPanel({
           )}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-slate-500">
-          <div className="flex items-center gap-1.5">
-            <Badge variant={genai.source === "ai" ? "default" : "secondary"}>
-              {genai.source === "ai" ? "GenAI" : "Template Fallback"}
-            </Badge>
-            {cached && <Badge variant="outline">Cached</Badge>}
+        {cached && (
+          <div className="flex justify-end pt-1">
+            <Badge variant="outline">Cached</Badge>
           </div>
-          {genai.notice && <span className="truncate max-w-[230px]" title={genai.notice}>{genai.notice}</span>}
-        </div>
+        )}
       </CardContent>
     </Card>
   );
