@@ -1,5 +1,5 @@
 {
-  "model_name": "gemini-3.8-flash",
+  "model_name": "gemini-2.5-flash-lite",
   "temperature": 0.2,
   "max_output_tokens": 2000,
   "borderline_margin": 0.08,
